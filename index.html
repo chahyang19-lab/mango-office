@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>망고 비서실</title>
+<meta name="description" content="호냥님의 하루를 챙기는 망고의 작은 사무실">
+<meta name="theme-color" content="#F2F0EC">
+<!--head-links-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!--/head-links-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="망고 비서실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root{
+    --bg:#F2F0EC;
+    --card:#FFFFFF;
+    --ink:#232B4D;
+    --ink-2:#4A4F63;
+    --muted:#8B8B94;
+    --line:#ECE9E3;
+    --pink:#FFC2D6;
+    --pink-deep:#F08AAA;
+    --green:#16A45E;
+    --radius:22px;
+    --shadow:0 1px 2px rgba(24,26,45,.04), 0 6px 18px rgba(24,26,45,.05);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background:var(--bg);color:var(--ink)}
+  }
+  button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+  h1,h2,h3,p{margin:0}
+
+  .app{max-width:440px;margin:0 auto;padding:16px 13px 0}
+
+  /* ---------- header ---------- */
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{
+    width:44px;height:44px;flex:0 0 44px;border-radius:14px;
+    background:linear-gradient(160deg,#2C3558,#1E2545);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:19px;letter-spacing:-.02em;
+    box-shadow:0 4px 12px rgba(28,34,64,.22);
+  }
+  .logo span{color:var(--pink)}
+  .ttl{min-width:0}
+  .ttl h1{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .ttl p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .live{
+    display:flex;align-items:center;gap:5px;flex:0 0 auto;
+    background:#E9F7EF;color:#0E9152;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+    padding:5px 10px;border-radius:999px;
+  }
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,164,94,.16);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  /* ---------- 업데이트 시각 ---------- */
+  .upd-wrap{display:flex;justify-content:flex-end;margin:-5px 2px 9px}
+  .upd{font-size:10.5px;color:#A8A5A0;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .upd b{font-weight:600;color:#8B8B94}
+  body.data-live .upd{color:#0E9152}
+  body.data-live .upd b{color:#0E9152}
+
+  /* ---------- segment tabs ---------- */
+  .tabs{
+    display:flex;gap:2px;background:#E9E6E0;border-radius:16px;padding:4px;margin-bottom:12px;
+  }
+  .tab{
+    flex:1 1 0;min-width:0;text-align:center;padding:9px 2px;border-radius:12px;
+    font-size:12.5px;font-weight:600;color:#82807C;letter-spacing:-.01em;
+    transition:background .18s,color .18s,box-shadow .18s;
+  }
+  .tab.is-on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(24,26,45,.1);font-weight:700}
+
+  /* ---------- views ---------- */
+  .view{display:none;animation:fade .22s ease}
+  .view.is-on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  .ws{padding:15px 17px 16px}
+  .ws .kicker{display:inline-block;background:#F3F0EA;color:#6E6C68;font-size:11px;font-weight:700;letter-spacing:.02em;padding:4px 9px;border-radius:8px}
+  .ws h2{font-size:18.5px;font-weight:800;letter-spacing:-.02em;margin-top:9px;line-height:1.35}
+  .ws p{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:-.01em}
+
+  .chips{display:flex;gap:8px;margin:10px 0 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:-.01em;
+    padding:8px 13px;border-radius:999px;background:#fff;color:#5C5F70;
+    border:1px solid var(--line);box-shadow:0 1px 2px rgba(24,26,45,.03);
+  }
+  .chip.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.dark.off{background:#fff;color:#8B8B94}
+
+  /* ---------- scene ---------- */
+  .scene-card{padding:6px;border-radius:24px}
+  .scene{position:relative;border-radius:19px;overflow:hidden;background:#E9E6E0}
+  .scene svg{display:block;width:100%;height:auto}
+  .labels{position:absolute;inset:0;pointer-events:none}
+  .room-label{
+    position:absolute;transform:translate(-50%,-100%);
+    display:flex;align-items:center;gap:4px;
+    background:rgba(30,28,34,.9);color:#fff;
+    font-size:9.5px;font-weight:700;letter-spacing:-.02em;line-height:1;
+    padding:4.5px 7px 4.5px 6px;border-radius:999px;white-space:nowrap;
+    pointer-events:auto;box-shadow:0 2px 6px rgba(20,18,26,.22);
+    transition:transform .15s ease,opacity .18s ease;
+  }
+  .room-label.dim{opacity:.1}
+  .room-label:active{transform:translate(-50%,-100%) scale(.94)}
+  .room-label i{width:4.5px;height:4.5px;border-radius:50%;background:#31D07F;flex:0 0 4.5px}
+
+  .glance{margin-top:6px;padding:4px 16px 8px}
+  .glance-hd{font-size:11px;font-weight:800;letter-spacing:.08em;color:#A8A5A0;padding:8px 0 3px}
+  .glance-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9.5px 0;border-bottom:1px solid #F4F1EC;font-size:13px;color:#3B3E52;letter-spacing:-.01em}
+  .glance-row:last-child{border-bottom:0}
+  .glance-row i{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+  .glance-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .glance-row b{color:#C9C5BE;font-weight:700;font-size:15px}
+  .hint{font-size:11.5px;color:#9A9893;text-align:center;margin:8px 0 2px}
+
+  /* ---------- character talk ---------- */
+  .bubbles{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .bubble{
+    position:absolute;left:0;bottom:0;display:block;width:max-content;
+    max-width:min(156px,54%);padding:6px 9px 7px;border-radius:13px;
+    background:#fff;color:#2C3150;text-align:center;
+    font-size:10.5px;font-weight:700;line-height:1.34;letter-spacing:-.02em;
+    word-break:keep-all;
+    box-shadow:0 3px 10px rgba(24,20,40,.15),0 0 0 1px rgba(24,20,40,.04);
+    transform:translate(-50%,0) scale(.88);transform-origin:50% 100%;
+    opacity:0;pointer-events:auto;cursor:pointer;
+    transition:opacity .16s ease,transform .22s cubic-bezier(.2,.9,.3,1.25);
+  }
+  .bubble::after{
+    content:"";position:absolute;left:calc(50% + var(--tail,0px));bottom:-4.5px;
+    transform:translateX(-50%);width:0;height:0;
+    border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:5px solid #fff;
+  }
+  .bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+  .bubble.ghost{opacity:.7;transform:translate(-50%,0) scale(.94)}
+  .bubble.ghost::after{border-top-color:rgba(255,255,255,.7)}
+  body.no-motion .bubble{transition:none}
+
+  .talk{margin-top:10px;padding:8px 12px 10px;border-radius:18px;cursor:pointer}
+  .talk-top{display:flex;align-items:center;gap:7px}
+  .talk-state{
+    display:flex;align-items:center;gap:4px;flex:0 0 auto;
+    font-size:9.5px;font-weight:800;letter-spacing:.02em;line-height:1;
+    color:#0E9152;background:#EAF7EF;padding:4px 7px;border-radius:999px;
+  }
+  .talk-state i{width:5px;height:5px;border-radius:50%;background:#16A45E;animation:pulse 2.6s ease-in-out infinite}
+  .talk.is-paused .talk-state{color:#8B8B94;background:#F3F1EC}
+  .talk.is-paused .talk-state i{background:#B4B1AB;animation:none}
+  .talk-set{flex:1;min-width:0;font-size:10px;font-weight:800;letter-spacing:.02em;color:#A8A5A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .talk-next{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#4A4F63;background:#F4F2EE;padding:5px 9px;border-radius:999px}
+  .talk-next:active{background:#EAE7E1}
+  .talk-line{display:block;width:100%;text-align:left;margin-top:5px;font-size:12px;line-height:1.45;letter-spacing:-.01em;color:#3B3E52}
+  .talk-who{font-weight:800;color:var(--ink);margin-right:5px;white-space:nowrap}
+  .talk-who i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+  .talk-txt{font-weight:600}
+  body.no-motion .talk-state i{animation:none}
+
+  /* ---------- motion ---------- */
+  body.no-motion .ch .bob,body.no-motion .ch .blink{animation:none!important}
+  .ch .bob{animation:bob 3.6s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center bottom}
+  .ch .blink{animation:blink 6.4s steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+  @keyframes blink{0%,95%{transform:scaleY(1)}96%,98%{transform:scaleY(.12)}99%,100%{transform:scaleY(1)}}
+
+  /* ---------- list cards (회의실 / 작업실 / 현황) ---------- */
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .row-card{width:100%;text-align:left;padding:16px 16px;display:flex;gap:12px;align-items:flex-start}
+  .row-card.on{box-shadow:var(--shadow),0 0 0 1.5px rgba(35,43,77,.06)}
+  .ava{
+    width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;color:#3A3350;background:#F4EFF1;
+  }
+  .row-card .txt{min-width:0;flex:1}
+  .row-card h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .row-card p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .row-card .go{font-size:11px;font-weight:700;color:#8C8A9B;flex:0 0 auto;padding-top:2px}
+
+  .sec-title{font-size:11px;font-weight:800;letter-spacing:.08em;color:#A8A5A0;margin:18px 4px 8px}
+  .sec-title:first-child{margin-top:2px}
+
+  /* ---------- memo ---------- */
+  .memo-card{padding:14px}
+  .memo-card textarea{
+    width:100%;min-height:260px;border:0;outline:none;resize:vertical;
+    font:inherit;font-size:14px;line-height:1.7;color:#33364A;background:transparent;
+  }
+  .memo-card textarea::placeholder{color:#B7B4AF}
+  .memo-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:#A8A5A0}
+  .memo-foot b{color:#5E9A78;font-weight:700}
+  .memo-actions{display:flex;gap:8px;margin-top:12px}
+  .btn{font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:12px;background:#F3F1EC;color:#55586C}
+  .btn.dark{background:var(--ink);color:#fff}
+
+  /* ---------- sheet ---------- */
+  .veil{position:fixed;inset:0;background:rgba(22,20,28,.34);opacity:0;transition:opacity .24s ease;z-index:40;pointer-events:none}
+  .veil.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:#fff;border-radius:26px 26px 0 0;
+    transform:translateY(103%);
+    transition:transform .3s cubic-bezier(.22,.72,.24,1), visibility 0s linear .32s;
+    visibility:hidden;
+    max-height:82vh;max-height:82dvh;display:flex;flex-direction:column;
+    box-shadow:0 -10px 40px rgba(20,18,30,.18);
+  }
+  .sheet.on{transform:translateY(0);visibility:visible;transition:transform .3s cubic-bezier(.22,.72,.24,1)}
+  .sheet-grab{width:40px;height:4px;border-radius:99px;background:#E4E1DB;margin:10px auto 0;flex:0 0 auto}
+  .sheet-body{padding:6px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .sheet-head{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+  .sheet-ava{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#3A3350}
+  .sheet-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;flex:1;min-width:0}
+  .sheet-x{width:30px;height:30px;border-radius:50%;background:#F4F2EE;display:flex;align-items:center;justify-content:center;font-size:14px;color:#7D7A85;flex:0 0 30px}
+  .sheet-tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#96939C;margin:2px 0 12px}
+  .sheet-lead{font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.5;margin-bottom:12px}
+  .kv{padding:9px 0;border-bottom:1px solid #F4F1EC}
+  .kv:last-of-type{border-bottom:0}
+  .kv dt{color:#9E9BA4;font-size:11.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+  .kv dd{margin:0;color:#33364A;font-weight:700;font-size:13.5px;letter-spacing:-.015em;line-height:1.45}
+  .sheet-note{margin-top:12px;background:#FAF7F3;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#6B6875;line-height:1.6}
+
+  .check{margin-top:6px}
+  .check li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #F4F1EC;font-size:13.5px;color:#3B3E52}
+  .check li:last-child{border-bottom:0}
+  .check .box{width:19px;height:19px;flex:0 0 19px;border-radius:6px;border:1.6px solid #D9D5CE;margin-top:1px;display:flex;align-items:center;justify-content:center}
+  .check li.done .box{background:var(--pink);border-color:var(--pink)}
+  .check li.done .box::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+  .check li.done span{color:#A9A6AE;text-decoration:line-through}
+  .add{display:flex;gap:8px;margin-top:12px}
+  .add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:#FBFAF8;padding:10px 12px;font:inherit;font-size:13px;outline:none}
+  .add input:focus{border-color:#D8D2C8;background:#fff}
+
+  /* ---------- bottom tab bar ---------- */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    display:flex;justify-content:space-around;align-items:center;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-top:1px solid rgba(0,0,0,.05);
+    padding:8px 0 calc(6px + env(safe-area-inset-bottom));
+  }
+  .tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#B0ADA8;width:33%;letter-spacing:-.01em}
+  .tb svg{width:22px;height:22px;stroke:#B0ADA8;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tb.on{color:var(--ink)}
+  .tb.on svg{stroke:var(--ink)}
+
+  @media (max-width:360px){
+    .app{padding-left:12px;padding-right:12px}
+    .ws h2{font-size:17.5px}
+    .room-label{font-size:9px;padding:4px 7px 4px 6px}
+    .tab{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="hd">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M<span>.</span></div>
+      <div class="ttl">
+        <h1>망고 비서실</h1>
+        <p>호냥님의 하루를 챙기는 중 · 4개 파트 가동</p>
+      </div>
+    </div>
+    <div class="live"><i></i>LIVE</div>
+  </header>
+
+  <div class="upd-wrap"><span class="upd" id="updated">업데이트 확인 중…</span></div>
+
+  <nav class="tabs" role="tablist" aria-label="화면 선택">
+    <button class="tab is-on" role="tab" aria-selected="true" data-view="office">오피스</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="meeting">회의실</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="studio">작업실</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="status">현황</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="memo">메모</button>
+  </nav>
+
+  <main>
+    <!-- 오피스 -->
+    <section class="view is-on" id="view-office">
+      <div class="card ws">
+        <span class="kicker">Workspace</span>
+        <h2>호냥님, 오늘도 준비됐어요</h2>
+        <p>방을 누르면 지금 상태를 볼 수 있어요.</p>
+      </div>
+
+      <div class="chips">
+        <button class="chip dark" id="motionChip" aria-pressed="true">모션 ON</button>
+        <span class="chip">가동 4파트</span>
+        <span class="chip">Lv.3 호냥</span>
+      </div>
+
+      <div class="card scene-card">
+        <div class="scene" id="scene">
+          <svg id="office" viewBox="30 36 540 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="아이소메트릭 사무실 일러스트"><polygon points="558.0,277.0 300.0,406.0 300.0,421.1 558.0,292.1" fill="#EDE4D7"/><polygon points="42.0,277.0 300.0,406.0 300.0,421.1 42.0,292.1" fill="#FAF5EC"/><polygon points="300.0,148.0 558.0,277.0 544.7,283.7 286.7,154.7" fill="#E7C193"/><line x1="300.0" y1="148.0" x2="558.0" y2="277.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="286.7,154.7 544.7,283.7 531.3,290.3 273.3,161.3" fill="#DFB583"/><line x1="286.7" y1="154.7" x2="544.7" y2="283.7" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="273.3,161.3 531.3,290.3 518.0,297.0 260.0,168.0" fill="#E7C193"/><line x1="273.3" y1="161.3" x2="531.3" y2="290.3" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="260.0,168.0 518.0,297.0 504.7,303.7 246.7,174.7" fill="#DFB583"/><line x1="260.0" y1="168.0" x2="518.0" y2="297.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="246.7,174.7 504.7,303.7 491.4,310.3 233.3,181.3" fill="#E7C193"/><line x1="246.7" y1="174.7" x2="504.7" y2="303.7" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="233.3,181.3 491.4,310.3 478.0,317.0 220.0,188.0" fill="#DFB583"/><line x1="233.3" y1="181.3" x2="491.4" y2="310.3" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="220.0,188.0 478.0,317.0 464.7,323.7 206.7,194.7" fill="#E7C193"/><line x1="220.0" y1="188.0" x2="478.0" y2="317.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="206.7,194.7 464.7,323.7 451.4,330.3 193.4,201.3" fill="#DFB583"/><line x1="206.7" y1="194.7" x2="464.7" y2="323.7" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="193.4,201.3 451.4,330.3 438.0,337.0 180.0,208.0" fill="#E7C193"/><line x1="193.4" y1="201.3" x2="451.4" y2="330.3" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="180.0,208.0 438.0,337.0 424.7,343.6 166.7,214.7" fill="#DFB583"/><line x1="180.0" y1="208.0" x2="438.0" y2="337.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="166.7,214.7 424.7,343.6 411.4,350.3 153.4,221.3" fill="#E7C193"/><line x1="166.7" y1="214.7" x2="424.7" y2="343.6" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="153.4,221.3 411.4,350.3 398.0,357.0 140.0,228.0" fill="#DFB583"/><line x1="153.4" y1="221.3" x2="411.4" y2="350.3" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="140.0,228.0 398.0,357.0 384.7,363.6 126.7,234.6" fill="#E7C193"/><line x1="140.0" y1="228.0" x2="398.0" y2="357.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="126.7,234.6 384.7,363.6 371.4,370.3 113.4,241.3" fill="#DFB583"/><line x1="126.7" y1="234.6" x2="384.7" y2="363.6" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="113.4,241.3 371.4,370.3 358.1,377.0 100.1,248.0" fill="#E7C193"/><line x1="113.4" y1="241.3" x2="371.4" y2="370.3" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="100.1,248.0 358.1,377.0 344.7,383.6 86.7,254.6" fill="#DFB583"/><line x1="100.1" y1="248.0" x2="358.1" y2="377.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="86.7,254.6 344.7,383.6 331.4,390.3 73.4,261.3" fill="#E7C193"/><line x1="86.7" y1="254.6" x2="344.7" y2="383.6" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="73.4,261.3 331.4,390.3 318.1,397.0 60.1,268.0" fill="#DFB583"/><line x1="73.4" y1="261.3" x2="331.4" y2="390.3" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="60.1,268.0 318.1,397.0 304.7,403.6 46.7,274.6" fill="#E7C193"/><line x1="60.1" y1="268.0" x2="318.1" y2="397.0" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><polygon points="46.7,274.6 304.7,403.6 300.0,406.0 42.0,277.0" fill="#DFB583"/><line x1="46.7" y1="274.6" x2="304.7" y2="403.6" stroke="#C69A6B" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/><line x1="372.7" y1="197.7" x2="359.3" y2="204.3" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="442.8" y1="259.4" x2="429.4" y2="266.0" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="280.6" y1="205.0" x2="267.3" y2="211.6" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="344.3" y1="263.5" x2="331.0" y2="270.1" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="386.4" y1="311.2" x2="373.1" y2="317.9" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="226.5" y1="257.9" x2="213.1" y2="264.5" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="277.2" y1="309.9" x2="263.9" y2="316.6" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><line x1="125.8" y1="260.9" x2="112.5" y2="267.5" stroke="#CCA478" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/><polygon points="300.0,148.0 42.0,277.0 42.0,175.9 300.0,47.0" fill="#FDF8F0"/><polygon points="300.0,148.0 558.0,277.0 558.0,175.9 300.0,47.0" fill="#F5EBDC"/><line x1="300.0" y1="148.0" x2="300.0" y2="47.0" stroke="#E0D5C4" stroke-width="1.0" stroke-linecap="round" opacity="0.8"/><line x1="300.0" y1="47.0" x2="42.0" y2="175.9" stroke="#E6DACA" stroke-width="1.4" stroke-linecap="round"/><line x1="300.0" y1="47.0" x2="558.0" y2="175.9" stroke="#DED1BF" stroke-width="1.4" stroke-linecap="round"/><polygon points="300.0,148.0 42.0,277.0 42.0,270.6 300.0,141.6" fill="#EFE4D3"/><polygon points="300.0,148.0 558.0,277.0 558.0,270.6 300.0,141.6" fill="#E6DAC7"/><polygon points="188.2,166.3 119.4,200.7 119.4,145.9 188.2,111.5" fill="#B9AD98"/><polygon points="185.2,165.2 122.4,196.6 122.4,146.9 185.2,115.5" fill="#DCEDF2"/><line x1="153.8" y1="180.9" x2="153.8" y2="131.2" stroke="#B9AD98" stroke-width="1.5" stroke-linecap="round"/><line x1="185.2" y1="140.5" x2="122.4" y2="171.9" stroke="#B9AD98" stroke-width="1.5" stroke-linecap="round"/><polygon points="191.4,167.5 116.2,205.1 116.2,201.6 191.4,164.0" fill="#F4ECDF"/><polygon points="406.4,146.4 443.0,164.7 443.0,130.3 406.4,112.0" fill="#C29A6E"/><polygon points="408.8,145.2 440.6,161.1 440.6,131.4 408.8,115.5" fill="#EDF1E4"/><polygon points="408.8,145.2 440.6,161.1 408.8,131.4" fill="#A8C39A" opacity="0.95"/><polygon points="422.6,152.1 440.6,161.1 440.6,152.7" fill="#8CB07F" opacity="0.95"/><ellipse cx="433.7" cy="137.0" rx="5.5" ry="5.5" fill="#F0C382"/><polygon points="482.8,178.1 527.9,200.7 527.9,198.5 482.8,175.9" fill="#D9B98D"/><polygon points="482.8,180.2 527.9,202.8 527.9,200.7 482.8,178.1" fill="#C6A276"/><polygon points="478.9,180.5 481.0,181.5 481.0,174.2 478.9,173.2" fill="#C89173"/><polygon points="484.0,180.0 481.0,181.5 481.0,174.2 484.0,172.7" fill="#AD795E"/><polygon points="481.9,171.6 484.0,172.7 481.0,174.2 478.9,173.2" fill="#D0A188"/><polygon points="481.7,181.9 483.8,182.9 483.8,176.5 481.7,175.4" fill="#99ACA3"/><polygon points="486.8,181.4 483.8,182.9 483.8,176.5 486.8,175.0" fill="#81928B"/><polygon points="484.7,173.9 486.8,175.0 483.8,176.5 481.7,175.4" fill="#A8B8B1"/><polygon points="484.5,183.3 486.6,184.3 486.6,176.2 484.5,175.1" fill="#CEAD68"/><polygon points="489.6,182.8 486.6,184.3 486.6,176.2 489.6,174.7" fill="#B29353"/><polygon points="487.5,173.6 489.6,174.7 486.6,176.2 484.5,175.1" fill="#D5B97F"/><polygon points="487.3,184.7 489.4,185.7 489.4,179.7 487.3,178.6" fill="#A59749"/><polygon points="492.4,184.2 489.4,185.7 489.4,179.7 492.4,178.2" fill="#8C7F36"/><polygon points="490.3,177.1 492.4,178.2 489.4,179.7 487.3,178.6" fill="#B3A764"/><polygon points="508.3,197.3 515.2,200.8 515.2,195.6 508.3,192.2" fill="#CE9573"/><polygon points="522.1,197.3 515.2,200.8 515.2,195.6 522.1,192.2" fill="#B07C5D"/><polygon points="515.2,188.7 522.1,192.2 515.2,195.6 508.3,192.2" fill="#D6A78B"/><ellipse cx="510.5" cy="186.4" rx="6.6" ry="6.0" fill="#6E9B54"/><ellipse cx="519.6" cy="185.7" rx="6.9" ry="6.3" fill="#608849"/><ellipse cx="515.5" cy="188.4" rx="5.9" ry="5.4" fill="#6E9B54"/><ellipse cx="515.2" cy="183.8" rx="5.4" ry="5.1" fill="#79A361"/><polygon points="302.1,158.4 362.4,188.5 278.5,230.5 218.3,200.4" fill="#DCC29B" opacity="0.5"/><polygon points="300.0,169.0 341.9,189.9 281.7,220.0 239.8,199.1" fill="#D8CBB2" opacity="0.75"/><polygon points="290.3,176.3 327.9,195.1 286.0,216.0 248.4,197.2" fill="#6B4520" opacity="0.07"/><polygon points="249.5,169.0 287.1,187.8 287.1,184.3 249.5,165.5" fill="#D6A16C"/><polygon points="326.9,167.9 287.1,187.8 287.1,184.3 326.9,164.4" fill="#B88656"/><polygon points="289.2,145.6 326.9,164.4 287.1,184.3 249.5,165.5" fill="#E0B991"/><polygon points="286.7,180.2 289.2,181.5 289.2,153.6 286.7,152.3" fill="#B07D4E"/><polygon points="291.8,180.2 289.2,181.5 289.2,153.6 291.8,152.3" fill="#B07D4E"/><polygon points="289.2,151.0 291.8,152.3 289.2,153.6 286.7,152.3" fill="#B07D4E"/><polygon points="317.8,195.8 320.4,197.1 320.4,169.2 317.8,167.9" fill="#B07D4E"/><polygon points="323.0,195.8 320.4,197.1 320.4,169.2 323.0,167.9" fill="#B07D4E"/><polygon points="320.4,166.6 323.0,167.9 320.4,169.2 317.8,167.9" fill="#B07D4E"/><polygon points="253.3,196.9 255.9,198.2 255.9,170.3 253.3,169.0" fill="#B07D4E"/><polygon points="258.5,196.9 255.9,198.2 255.9,170.3 258.5,169.0" fill="#B07D4E"/><polygon points="255.9,167.7 258.5,169.0 255.9,170.3 253.3,169.0" fill="#B07D4E"/><polygon points="284.5,212.5 287.1,213.8 287.1,185.8 284.5,184.6" fill="#B07D4E"/><polygon points="289.7,212.5 287.1,213.8 287.1,185.8 289.7,184.6" fill="#B07D4E"/><polygon points="287.1,183.3 289.7,184.6 287.1,185.8 284.5,184.6" fill="#B07D4E"/><polygon points="287.1,154.9 300.0,161.3 290.3,166.2 277.4,159.7" fill="#C7CCD4"/><polygon points="277.4,159.7 290.3,166.2 290.3,156.1 277.4,149.6" fill="#3C4453"/><polygon points="289.2,169.1 298.9,173.9 290.3,178.2 280.6,173.4" fill="#FDFBF6" stroke="#DCD4C6" stroke-width="0.5" stroke-linejoin="round"/><polygon points="249.7,182.6 261.7,188.6 261.7,179.6 249.7,173.6" fill="#B0A289"/><polygon points="273.8,182.6 261.7,188.6 261.7,179.6 273.8,173.6" fill="#A89A80"/><polygon points="261.7,167.6 273.8,173.6 261.7,179.6 249.7,173.6" fill="#C8BBA1"/><polygon points="257.4,169.7 269.5,175.7 269.5,160.7 257.4,154.7" fill="#98AC91"/><polygon points="273.8,173.6 269.5,175.7 269.5,160.7 273.8,158.5" fill="#7A9174"/><polygon points="261.7,152.5 273.8,158.5 269.5,160.7 257.4,154.7" fill="#A4B59E"/><polygon points="301.3,208.4 313.3,214.4 313.3,205.4 301.3,199.4" fill="#B0A289"/><polygon points="325.4,208.4 313.3,214.4 313.3,205.4 325.4,199.4" fill="#A89A80"/><polygon points="313.3,193.4 325.4,199.4 313.3,205.4 301.3,199.4" fill="#C8BBA1"/><polygon points="309.0,195.5 321.1,201.5 321.1,186.5 309.0,180.5" fill="#98AC91"/><polygon points="325.4,199.4 321.1,201.5 321.1,186.5 325.4,184.3" fill="#7A9174"/><polygon points="313.3,178.3 325.4,184.3 321.1,186.5 309.0,180.5" fill="#A4B59E"/><polygon points="292.3,174.9 304.3,180.9 304.3,171.9 292.3,165.8" fill="#B0A289"/><polygon points="316.3,174.9 304.3,180.9 304.3,171.9 316.3,165.8" fill="#A89A80"/><polygon points="304.3,159.8 316.3,165.8 304.3,171.9 292.3,165.8" fill="#C8BBA1"/><polygon points="300.0,162.0 312.0,168.0 312.0,152.9 300.0,146.9" fill="#98AC91"/><polygon points="316.3,165.8 312.0,168.0 312.0,152.9 316.3,150.8" fill="#7A9174"/><polygon points="304.3,144.8 316.3,150.8 312.0,152.9 300.0,146.9" fill="#A4B59E"/><polygon points="261.1,217.3 273.1,223.4 273.1,214.3 261.1,208.3" fill="#B0A289"/><polygon points="285.2,217.3 273.1,223.4 273.1,214.3 285.2,208.3" fill="#A89A80"/><polygon points="273.1,202.3 285.2,208.3 273.1,214.3 261.1,208.3" fill="#C8BBA1"/><polygon points="268.8,204.4 280.9,210.5 280.9,195.4 268.8,189.4" fill="#98AC91"/><polygon points="285.2,208.3 280.9,210.5 280.9,195.4 285.2,193.3" fill="#7A9174"/><polygon points="273.1,187.2 285.2,193.3 280.9,195.4 268.8,189.4" fill="#A4B59E"/><polygon points="290.1,167.3 297.9,171.2 297.9,161.5 290.1,157.7" fill="#CE9573"/><polygon points="305.6,167.3 297.9,171.2 297.9,161.5 305.6,157.7" fill="#B07C5D"/><polygon points="297.9,153.8 305.6,157.7 297.9,161.5 290.1,157.7" fill="#D6A78B"/><ellipse cx="291.6" cy="149.9" rx="8.8" ry="8.0" fill="#6E9B54"/><ellipse cx="303.7" cy="149.0" rx="9.2" ry="8.4" fill="#608849"/><ellipse cx="298.3" cy="152.6" rx="7.9" ry="7.2" fill="#6E9B54"/><ellipse cx="297.9" cy="146.5" rx="7.2" ry="6.8" fill="#79A361"/><polygon points="218.3,200.7 278.5,230.8 278.5,168.4 218.3,138.3" fill="#CFE4EA" opacity="0.22" stroke="#8FA7AC" stroke-width="1.3" stroke-linejoin="round"/><polygon points="362.4,188.8 278.5,230.8 278.5,168.4 362.4,126.5" fill="#CFE4EA" opacity="0.28" stroke="#8FA7AC" stroke-width="1.3" stroke-linejoin="round"/><line x1="239.8" y1="211.4" x2="239.8" y2="149.1" stroke="#8FA7AC" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/><line x1="259.2" y1="221.1" x2="259.2" y2="158.8" stroke="#8FA7AC" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/><line x1="218.3" y1="138.3" x2="278.5" y2="168.4" stroke="#7E969C" stroke-width="1.9" stroke-linecap="round"/><line x1="362.4" y1="126.5" x2="278.5" y2="168.4" stroke="#7E969C" stroke-width="1.9" stroke-linecap="round"/><line x1="321.5" y1="209.3" x2="321.5" y2="146.9" stroke="#8FA7AC" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/><polygon points="228.0,194.8 244.1,156.6 250.6,159.8 234.4,198.0" fill="#FFFFFF" opacity="0.2"/><polygon points="472.0,246.9 512.9,267.3 512.9,193.1 472.0,172.7" fill="#E2D6C4"/><polygon points="525.3,261.1 512.9,267.3 512.9,193.1 525.3,186.9" fill="#DACEBB"/><polygon points="484.5,166.5 525.3,186.9 512.9,193.1 472.0,172.7" fill="#F3EBDD"/><polygon points="474.4,245.9 512.2,264.9 512.2,243.8 474.4,224.9" fill="#F7F0E4" opacity="0.8"/><polygon points="474.4,223.6 512.2,242.5 512.2,221.4 474.4,202.5" fill="#F7F0E4" opacity="0.8"/><polygon points="474.4,201.2 512.2,220.1 512.2,199.1 474.4,180.1" fill="#F7F0E4" opacity="0.8"/><polygon points="478.2,223.1 480.7,224.4 480.7,211.5 478.2,210.2" fill="#C38D73"/><polygon points="485.2,222.1 480.7,224.4 480.7,211.5 485.2,209.2" fill="#A8755E"/><polygon points="482.8,208.0 485.2,209.2 480.7,211.5 478.2,210.2" fill="#CDA08B"/><polygon points="481.4,224.7 483.8,225.9 483.8,211.7 481.4,210.5" fill="#95ABA5"/><polygon points="488.3,223.7 483.8,225.9 483.8,211.7 488.3,209.5" fill="#7D928C"/><polygon points="485.9,208.3 488.3,209.5 483.8,211.7 481.4,210.5" fill="#A7B9B4"/><polygon points="484.5,226.3 486.9,227.5 486.9,216.3 484.5,215.1" fill="#CCAC68"/><polygon points="491.5,225.2 486.9,227.5 486.9,216.3 491.5,214.1" fill="#B09253"/><polygon points="489.0,212.8 491.5,214.1 486.9,216.3 484.5,215.1" fill="#D4BA82"/><polygon points="487.6,227.8 490.1,229.1 490.1,215.7 487.6,214.5" fill="#A192B4"/><polygon points="494.6,226.8 490.1,229.1 490.1,215.7 494.6,213.5" fill="#897B9A"/><polygon points="492.1,212.2 494.6,213.5 490.1,215.7 487.6,214.5" fill="#B1A5C1"/><polygon points="490.7,229.4 493.2,230.6 493.2,218.8 490.7,217.6" fill="#C19176"/><polygon points="497.7,228.4 493.2,230.6 493.2,218.8 497.7,216.5" fill="#A77960"/><polygon points="495.2,215.3 497.7,216.5 493.2,218.8 490.7,217.6" fill="#CCA38D"/><polygon points="479.1,201.2 481.8,202.6 481.8,191.4 479.1,190.0" fill="#95ABA5"/><polygon points="485.9,200.5 481.8,202.6 481.8,191.4 485.9,189.3" fill="#7D928C"/><polygon points="483.2,188.0 485.9,189.3 481.8,191.4 479.1,190.0" fill="#A7B9B4"/><polygon points="482.4,202.9 485.1,204.2 485.1,191.3 482.4,190.0" fill="#CCAC68"/><polygon points="489.2,202.2 485.1,204.2 485.1,191.3 489.2,189.3" fill="#B09253"/><polygon points="486.5,187.9 489.2,189.3 485.1,191.3 482.4,190.0" fill="#D4BA82"/><polygon points="485.8,204.5 488.4,205.9 488.4,196.0 485.8,194.7" fill="#B49292"/><polygon points="492.5,203.8 488.4,205.9 488.4,196.0 492.5,194.0" fill="#9A7B7B"/><polygon points="489.8,192.6 492.5,194.0 488.4,196.0 485.8,194.7" fill="#C1A5A5"/><polygon points="492.0,229.8 498.9,233.2 498.9,228.1 492.0,224.6" fill="#CE9573"/><polygon points="505.8,229.8 498.9,233.2 498.9,228.1 505.8,224.6" fill="#B07C5D"/><polygon points="498.9,221.2 505.8,224.6 498.9,228.1 492.0,224.6" fill="#D6A78B"/><ellipse cx="494.6" cy="219.3" rx="6.1" ry="5.5" fill="#6E9B54"/><ellipse cx="502.9" cy="218.7" rx="6.4" ry="5.8" fill="#608849"/><ellipse cx="499.2" cy="221.1" rx="5.4" ry="5.0" fill="#6E9B54"/><ellipse cx="498.9" cy="216.9" rx="5.0" ry="4.7" fill="#79A361"/><polygon points="505.3,186.2 511.8,189.4 511.8,184.7 505.3,181.4" fill="#D9C7AD"/><polygon points="518.2,186.2 511.8,189.4 511.8,184.7 518.2,181.4" fill="#BBAA92"/><polygon points="511.8,178.2 518.2,181.4 511.8,184.7 505.3,181.4" fill="#DFD0BB"/><ellipse cx="507.5" cy="176.1" rx="6.1" ry="5.5" fill="#6E9B54"/><ellipse cx="515.8" cy="175.5" rx="6.4" ry="5.8" fill="#608849"/><ellipse cx="512.1" cy="177.9" rx="5.4" ry="5.0" fill="#6E9B54"/><ellipse cx="511.8" cy="173.7" rx="5.0" ry="4.7" fill="#79A361"/><polygon points="510.3,274.9 521.5,280.4 521.5,265.4 510.3,259.8" fill="#CE9573"/><polygon points="532.6,274.9 521.5,280.4 521.5,265.4 532.6,259.8" fill="#B07C5D"/><polygon points="521.5,254.2 532.6,259.8 521.5,265.4 510.3,259.8" fill="#D6A78B"/><ellipse cx="511.7" cy="247.7" rx="13.8" ry="12.5" fill="#6E9B54"/><ellipse cx="530.6" cy="246.2" rx="14.4" ry="13.1" fill="#608849"/><ellipse cx="522.1" cy="251.9" rx="12.4" ry="11.2" fill="#6E9B54"/><ellipse cx="519.8" cy="243.1" rx="11.7" ry="10.6" fill="#608849"/><ellipse cx="521.5" cy="242.3" rx="11.2" ry="10.6" fill="#79A361"/><g class="ch mango" style="--d:0s"><g class="bob"><ellipse cx="406.4" cy="223.7" rx="15.9" ry="4.9" fill="#7A5230" opacity="0.13"/><path d="M406.4,214.0 L406.4,173.4" stroke="#FFC2D6" stroke-width="21.8" stroke-linecap="round" fill="none"/><path d="M394.8,157.5 L418.0,157.5" stroke="#F08AAA" stroke-width="8.0" stroke-linecap="round" fill="none"/><path d="M387.6,169.1 L425.3,169.1" stroke="#F08AAA" stroke-width="8.0" stroke-linecap="round" fill="none"/><g class="blink"><ellipse cx="400.9" cy="189.4" rx="3.5" ry="4.2" fill="#4E3F45"/><ellipse cx="411.9" cy="189.4" rx="3.5" ry="4.2" fill="#4E3F45"/></g><ellipse cx="395.4" cy="201.0" rx="4.2" ry="2.8" fill="#FF93B0" opacity="0.7"/><ellipse cx="417.4" cy="201.0" rx="4.2" ry="2.8" fill="#FF93B0" opacity="0.7"/></g></g><polygon points="375.2,214.4 422.5,238.1 379.6,259.6 332.2,235.9" fill="#6B4520" opacity="0.09"/><polygon points="332.2,207.8 379.6,231.4 379.6,228.0 332.2,204.3" fill="#D6A16C"/><polygon points="422.5,209.9 379.6,231.4 379.6,228.0 422.5,206.5" fill="#B88656"/><polygon points="375.2,182.8 422.5,206.5 379.6,228.0 332.2,204.3" fill="#E0B991"/><polygon points="372.5,216.8 375.2,218.2 375.2,189.8 372.5,188.4" fill="#B07D4E"/><polygon points="378.0,216.8 375.2,218.2 375.2,189.8 378.0,188.4" fill="#B07D4E"/><polygon points="375.2,187.0 378.0,188.4 375.2,189.8 372.5,188.4" fill="#B07D4E"/><polygon points="415.5,238.3 418.2,239.7 418.2,211.3 415.5,209.9" fill="#B07D4E"/><polygon points="421.0,238.3 418.2,239.7 418.2,211.3 421.0,209.9" fill="#B07D4E"/><polygon points="418.2,208.5 421.0,209.9 418.2,211.3 415.5,209.9" fill="#B07D4E"/><polygon points="333.8,236.1 336.6,237.5 336.6,209.2 333.8,207.8" fill="#B07D4E"/><polygon points="339.3,236.1 336.6,237.5 336.6,209.2 339.3,207.8" fill="#B07D4E"/><polygon points="336.5,206.4 339.3,207.8 336.6,209.2 333.8,207.8" fill="#B07D4E"/><polygon points="376.8,257.6 379.6,259.0 379.6,230.7 376.8,229.3" fill="#B07D4E"/><polygon points="382.3,257.6 379.6,259.0 379.6,230.7 382.3,229.3" fill="#B07D4E"/><polygon points="379.6,227.9 382.3,229.3 379.6,230.7 376.8,229.3" fill="#B07D4E"/><polygon points="364.5,248.0 379.6,255.5 379.6,230.1 364.5,222.6" fill="#EBE1D1"/><polygon points="397.8,246.4 379.6,255.5 379.6,230.1 397.8,221.0" fill="#E3D9C8"/><polygon points="382.8,213.5 397.8,221.0 379.6,230.1 364.5,222.6" fill="#F9F2E7"/><line x1="373.7" y1="230.0" x2="388.8" y2="237.5" stroke="#D3C7B3" stroke-width="1.0" stroke-linecap="round"/><polygon points="367.3,195.6 387.1,205.5 375.0,211.5 355.3,201.6" fill="#C3C8D1"/><polygon points="355.3,201.6 375.0,211.5 375.0,200.4 355.3,190.5" fill="#39414F"/><polygon points="356.8,201.1 373.5,209.5 373.5,200.7 356.8,192.3" fill="#7F8CA6" opacity="0.9"/><polygon points="401.0,206.5 405.4,208.6 405.4,203.5 401.0,201.3" fill="#F6F8FA"/><polygon points="409.6,206.5 405.4,208.6 405.4,203.5 409.6,201.3" fill="#E4E8EC"/><polygon points="405.4,199.2 409.6,201.3 405.4,203.5 401.0,201.3" fill="#F2F5F7"/><g class="ch bear" style="--d:0.6s"><g class="bob"><ellipse cx="286.0" cy="252.7" rx="11.0" ry="3.5" fill="#7A5230" opacity="0.13"/><ellipse cx="286.0" cy="235.2" rx="14.3" ry="16.5" fill="#C9976E"/><ellipse cx="275.6" cy="220.9" rx="5.7" ry="5.7" fill="#C9976E"/><ellipse cx="296.5" cy="220.9" rx="5.7" ry="5.7" fill="#C9976E"/><ellipse cx="275.6" cy="220.9" rx="2.6" ry="2.6" fill="#E5C3A3"/><ellipse cx="296.5" cy="220.9" rx="2.6" ry="2.6" fill="#E5C3A3"/><ellipse cx="286.0" cy="241.8" rx="6.6" ry="5.5" fill="#E1B995" opacity="0.8"/><g class="blink"><ellipse cx="281.4" cy="233.0" rx="2.2" ry="2.8" fill="#4E3F45"/><ellipse cx="290.6" cy="233.0" rx="2.2" ry="2.8" fill="#4E3F45"/></g><ellipse cx="286.0" cy="240.2" rx="2.2" ry="1.5" fill="#7A5A44"/></g></g><polygon points="269.9,249.9 310.8,270.3 278.5,286.5 237.6,266.0" fill="#6B4520" opacity="0.08"/><polygon points="237.6,240.4 278.5,260.9 278.5,257.4 237.6,237.0" fill="#D6A16C"/><polygon points="310.8,244.8 278.5,260.9 278.5,257.4 310.8,241.3" fill="#B88656"/><polygon points="269.9,220.9 310.8,241.3 278.5,257.4 237.6,237.0" fill="#E0B78E"/><polygon points="267.3,252.3 269.9,253.6 269.9,227.8 267.3,226.5" fill="#B07D4E"/><polygon points="272.5,252.3 269.9,253.6 269.9,227.8 272.5,226.5" fill="#B07D4E"/><polygon points="269.9,225.2 272.5,226.5 269.9,227.8 267.3,226.5" fill="#B07D4E"/><polygon points="303.9,270.6 306.4,271.8 306.4,246.0 303.9,244.8" fill="#B07D4E"/><polygon points="309.0,270.6 306.4,271.8 306.4,246.0 309.0,244.8" fill="#B07D4E"/><polygon points="306.4,243.5 309.0,244.8 306.4,246.0 303.9,244.8" fill="#B07D4E"/><polygon points="239.4,266.2 241.9,267.5 241.9,241.7 239.4,240.4" fill="#B07D4E"/><polygon points="244.5,266.2 241.9,267.5 241.9,241.7 244.5,240.4" fill="#B07D4E"/><polygon points="241.9,239.2 244.5,240.4 241.9,241.7 239.4,240.4" fill="#B07D4E"/><polygon points="275.9,284.5 278.5,285.8 278.5,260.0 275.9,258.7" fill="#B07D4E"/><polygon points="281.1,284.5 278.5,285.8 278.5,260.0 281.1,258.7" fill="#B07D4E"/><polygon points="278.5,257.4 281.1,258.7 278.5,260.0 275.9,258.7" fill="#B07D4E"/><polygon points="265.6,224.8 282.4,233.1 271.6,238.5 254.9,230.1" fill="#C6CBD4"/><polygon points="282.4,233.1 271.6,238.5 271.6,226.9 282.4,221.5" fill="#39414F"/><polygon points="280.6,235.5 291.4,240.9 281.7,245.7 271.0,240.3" fill="#FDFBF6" stroke="#DCD4C6" stroke-width="0.5" stroke-linejoin="round"/><polygon points="282.8,235.3 293.6,240.7 283.9,245.5 273.1,240.1" fill="#FFFFFF" stroke="#DCD4C6" stroke-width="0.5" stroke-linejoin="round"/><line x1="281.7" y1="237.8" x2="287.5" y2="240.7" stroke="#C8C0B2" stroke-width="1.0" stroke-linecap="round"/><polygon points="255.7,218.7 261.3,221.5 261.3,217.2 255.7,214.4" fill="#CE9573"/><polygon points="266.9,218.7 261.3,221.5 261.3,217.2 266.9,214.4" fill="#B07C5D"/><polygon points="261.3,211.6 266.9,214.4 261.3,217.2 255.7,214.4" fill="#D6A78B"/><ellipse cx="257.4" cy="209.6" rx="5.5" ry="5.0" fill="#6E9B54"/><ellipse cx="264.9" cy="209.0" rx="5.8" ry="5.2" fill="#608849"/><ellipse cx="261.6" cy="211.3" rx="5.0" ry="4.5" fill="#6E9B54"/><ellipse cx="261.3" cy="207.4" rx="4.5" ry="4.2" fill="#79A361"/><g class="ch bunny" style="--d:1.2s"><g class="bob"><ellipse cx="216.1" cy="235.0" rx="9.5" ry="3.2" fill="#7A5230" opacity="0.13"/><ellipse cx="210.9" cy="199.3" rx="3.8" ry="10.5" fill="#FDFAF4"/><ellipse cx="210.9" cy="199.3" rx="1.8" ry="6.8" fill="#FFD2DE"/><ellipse cx="221.4" cy="199.3" rx="3.8" ry="10.5" fill="#FDFAF4"/><ellipse cx="221.4" cy="199.3" rx="1.8" ry="6.8" fill="#FFD2DE"/><ellipse cx="216.1" cy="219.3" rx="12.1" ry="13.1" fill="#FAF5EC"/><g class="blink"><ellipse cx="212.2" cy="216.7" rx="2.0" ry="2.5" fill="#5A4A50"/><ellipse cx="220.1" cy="216.7" rx="2.0" ry="2.5" fill="#5A4A50"/></g><ellipse cx="216.1" cy="222.4" rx="1.8" ry="1.3" fill="#E596A5"/></g></g><polygon points="197.9,231.1 230.1,247.2 202.2,261.2 169.9,245.1" fill="#6B4520" opacity="0.08"/><polygon points="169.9,220.3 202.2,236.5 202.2,233.5 169.9,217.3" fill="#F6EFE4"/><polygon points="230.1,222.5 202.2,236.5 202.2,233.5 230.1,219.5" fill="#EEE6DA"/><polygon points="197.9,203.4 230.1,219.5 202.2,233.5 169.9,217.3" fill="#FFFFFF"/><polygon points="195.5,233.5 197.9,234.6 197.9,209.7 195.5,208.5" fill="#DCD3C4"/><polygon points="200.2,233.5 197.9,234.6 197.9,209.7 200.2,208.5" fill="#DCD3C4"/><polygon points="197.9,207.3 200.2,208.5 197.9,209.7 195.5,208.5" fill="#DCD3C4"/><polygon points="223.5,247.4 225.8,248.6 225.8,223.7 223.5,222.5" fill="#DCD3C4"/><polygon points="228.2,247.4 225.8,248.6 225.8,223.7 228.2,222.5" fill="#DCD3C4"/><polygon points="225.8,221.3 228.2,222.5 225.8,223.7 223.5,222.5" fill="#DCD3C4"/><polygon points="171.9,245.3 174.2,246.5 174.2,221.5 171.9,220.3" fill="#DCD3C4"/><polygon points="176.6,245.3 174.2,246.5 174.2,221.5 176.6,220.3" fill="#DCD3C4"/><polygon points="174.2,219.2 176.6,220.3 174.2,221.5 171.9,220.3" fill="#DCD3C4"/><polygon points="199.8,259.3 202.2,260.4 202.2,235.5 199.8,234.3" fill="#DCD3C4"/><polygon points="204.5,259.3 202.2,260.4 202.2,235.5 204.5,234.3" fill="#DCD3C4"/><polygon points="202.2,233.1 204.5,234.3 202.2,235.5 199.8,234.3" fill="#DCD3C4"/><polygon points="195.7,229.2 202.2,232.4 202.2,227.2 195.7,224.0" fill="#CE9573"/><polygon points="208.6,229.2 202.2,232.4 202.2,227.2 208.6,224.0" fill="#B07C5D"/><polygon points="202.2,220.8 208.6,224.0 202.2,227.2 195.7,224.0" fill="#D6A78B"/><ellipse cx="197.9" cy="218.7" rx="6.1" ry="5.5" fill="#6E9B54"/><ellipse cx="206.2" cy="218.0" rx="6.4" ry="5.8" fill="#608849"/><ellipse cx="202.5" cy="220.5" rx="5.4" ry="5.0" fill="#6E9B54"/><ellipse cx="202.2" cy="216.3" rx="5.0" ry="4.7" fill="#79A361"/><polygon points="198.3,207.4 207.8,212.2 198.1,217.0 188.6,212.3" fill="#F0AFA8" stroke="#E0A099" stroke-width="0.5" stroke-linejoin="round"/><polygon points="200.7,207.3 210.1,212.1 200.5,216.9 191.0,212.2" fill="#F7C4BE" stroke="#E8AFA8" stroke-width="0.5" stroke-linejoin="round"/><g class="ch point" style="--d:0.9s"><g class="bob"><ellipse cx="358.1" cy="271.5" rx="10.9" ry="3.4" fill="#7A5230" opacity="0.13"/><path d="M354.0,263.6 L354.0,269.4" stroke="#E6AE55" stroke-width="3.9" stroke-linecap="round"/><path d="M362.1,263.6 L362.1,269.4" stroke="#E6AE55" stroke-width="3.9" stroke-linecap="round"/><path d="M352.3,252.1 q-6.9,3.4 -8.0,8.0" stroke="#EFBE63" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M363.8,252.1 q6.9,3.4 8.0,8.0" stroke="#EFBE63" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M358.1,236.0 q2.3,-5.8 0.6,-8.0" stroke="#EFBE63" stroke-width="3.4" stroke-linecap="round" fill="none"/><ellipse cx="358.1" cy="248.7" rx="13.2" ry="14.4" fill="#F7CE79"/><ellipse cx="358.1" cy="247.5" rx="9.8" ry="10.9" fill="#FBE0A4" opacity="0.5"/><g class="blink"><ellipse cx="353.7" cy="246.4" rx="2.2" ry="2.8" fill="#4E3F45"/><ellipse cx="362.4" cy="246.4" rx="2.2" ry="2.8" fill="#4E3F45"/></g><ellipse cx="350.0" cy="253.3" rx="2.5" ry="1.8" fill="#E89B57" opacity="0.75"/><ellipse cx="366.1" cy="253.3" rx="2.5" ry="1.8" fill="#E89B57" opacity="0.75"/></g></g><polygon points="388.1,264.7 466.6,304.0 378.5,348.1 300.0,308.8" fill="#E6D8C2"/><polygon points="388.1,268.4 459.1,303.9 378.7,344.1 307.7,308.6" fill="#F0E5D2"/><polygon points="387.1,279.5 434.4,303.1 379.5,330.5 332.2,306.9" fill="#6B4520" opacity="0.09"/><polygon points="335.5,302.9 382.8,326.6 382.8,316.2 335.5,292.6" fill="#E7DCC8"/><polygon points="434.4,300.8 382.8,326.6 382.8,316.2 434.4,290.4" fill="#DDD1BC"/><polygon points="387.1,266.8 434.4,290.4 382.8,316.2 335.5,292.6" fill="#F6EEDF"/><polygon points="340.6,293.0 381.9,313.7 381.9,306.3 340.6,285.7" fill="#F5EEE0"/><polygon points="428.4,290.4 381.9,313.7 381.9,306.3 428.4,283.1" fill="#EDE4D2"/><polygon points="387.1,262.5 428.4,283.1 381.9,306.3 340.6,285.7" fill="#FFFDF8"/><polygon points="379.8,263.1 427.1,286.8 427.1,270.0 379.8,246.4" fill="#EEE4D1"/><polygon points="434.4,283.1 427.1,286.8 427.1,270.0 434.4,266.4" fill="#E4D9C4"/><polygon points="387.1,242.7 434.4,266.4 427.1,270.0 379.8,246.4" fill="#FBF6EA"/><polygon points="335.5,292.6 341.1,295.4 341.1,280.8 335.5,278.0" fill="#ECE2CF"/><polygon points="392.7,269.6 341.1,295.4 341.1,280.8 392.7,255.0" fill="#E2D7C1"/><polygon points="387.1,252.2 392.7,255.0 341.1,280.8 335.5,278.0" fill="#FBF6EA"/><polygon points="377.2,313.4 382.8,316.2 382.8,301.6 377.2,298.8" fill="#EAE0CC"/><polygon points="434.4,290.4 382.8,316.2 382.8,301.6 434.4,275.8" fill="#E0D5BF"/><polygon points="428.8,273.0 434.4,275.8 382.8,301.6 377.2,298.8" fill="#FBF6EA"/><polygon points="371.0,272.9 379.1,277.0 379.1,270.1 371.0,266.0" fill="#D3C1A0"/><polygon points="389.9,271.6 379.1,277.0 379.1,270.1 389.9,264.7" fill="#CBB897"/><polygon points="381.7,260.7 389.9,264.7 379.1,270.1 371.0,266.0" fill="#E6D6BA"/><polygon points="400.0,287.4 408.1,291.5 408.1,284.6 400.0,280.5" fill="#BFCCB8"/><polygon points="418.9,286.1 408.1,291.5 408.1,284.6 418.9,279.3" fill="#B7C4B0"/><polygon points="410.7,275.2 418.9,279.3 408.1,284.6 400.0,280.5" fill="#D2DDCB"/><g class="ch cat" style="--d:1.6s"><g class="bob"><ellipse cx="378.5" cy="288.4" rx="11.6" ry="3.8" fill="#7A5230" opacity="0.1"/><ellipse cx="378.5" cy="276.9" rx="13.1" ry="12.6" fill="#F2E4CD"/><path d="M368.0,269.6 l-1.1,-9.5 l8.4,4.2 z" fill="#F2E4CD"/><path d="M389.0,269.6 l1.1,-9.5 l-8.4,4.2 z" fill="#F2E4CD"/><path d="M369.0,268.5 l-0.5,-5.2 l4.7,2.6 z" fill="#F3C7CE"/><path d="M387.9,268.5 l0.5,-5.2 l-4.7,2.6 z" fill="#F3C7CE"/><g class="blink"><ellipse cx="373.9" cy="274.8" rx="2.1" ry="2.6" fill="#5A4A3E"/><ellipse cx="383.1" cy="274.8" rx="2.1" ry="2.6" fill="#5A4A3E"/></g><ellipse cx="378.5" cy="280.1" rx="1.9" ry="1.3" fill="#DFA0A0"/><path d="M387.9,283.2 q9.5,-3.2 8.4,-11.6" stroke="#F2E4CD" stroke-width="4.2" fill="none" stroke-linecap="round"/></g></g><polygon points="310.1,306.8 318.7,311.1 318.7,293.9 310.1,289.6" fill="#DACBB1"/><polygon points="327.3,306.8 318.7,311.1 318.7,293.9 327.3,289.6" fill="#D3C3A8"/><polygon points="318.7,285.3 327.3,289.6 318.7,293.9 310.1,289.6" fill="#EFE4D1"/><polygon points="314.4,289.1 318.7,291.3 318.7,287.6 314.4,285.5" fill="#FFFFFF"/><polygon points="323.0,289.1 318.7,291.3 318.7,287.6 323.0,285.5" fill="#DDDDDD"/><polygon points="318.7,283.3 323.0,285.5 318.7,287.6 314.4,285.5" fill="#F3F5F7"/><line x1="465.5" y1="298.5" x2="465.5" y2="234.0" stroke="#8A8175" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="465.5" cy="298.1" rx="9.0" ry="4.0" fill="#B4A894" opacity="0.55"/><polygon points="459.1,231.8 472.0,238.3 474.1,227.6 456.9,218.9" fill="#F8ECD6"/><polygon points="456.9,218.9 474.1,227.6 465.5,219.8" fill="#F3E1C5"/><polygon points="61.8,269.7 80.3,278.9 80.3,263.5 61.8,254.2" fill="#F2ECDF"/><polygon points="142.6,247.8 80.3,278.9 80.3,263.5 142.6,232.3" fill="#EAE3D5"/><polygon points="124.1,223.0 142.6,232.3 80.3,263.5 61.8,254.2" fill="#FCF8F0"/><ellipse cx="123.3" cy="223.5" rx="10.0" ry="9.5" fill="#527A45" opacity="0.95"/><ellipse cx="129.7" cy="224.5" rx="11.0" ry="10.4" fill="#6E9B54" opacity="0.95"/><ellipse cx="134.9" cy="225.0" rx="9.0" ry="8.5" fill="#527A45" opacity="0.95"/><ellipse cx="108.7" cy="230.8" rx="10.0" ry="9.5" fill="#527A45" opacity="0.95"/><ellipse cx="115.1" cy="231.8" rx="11.0" ry="10.4" fill="#6E9B54" opacity="0.95"/><ellipse cx="120.3" cy="232.3" rx="9.0" ry="8.5" fill="#527A45" opacity="0.95"/><ellipse cx="94.0" cy="238.1" rx="10.0" ry="9.5" fill="#527A45" opacity="0.95"/><ellipse cx="100.5" cy="239.2" rx="11.0" ry="10.4" fill="#6E9B54" opacity="0.95"/><ellipse cx="105.6" cy="239.6" rx="9.0" ry="8.5" fill="#527A45" opacity="0.95"/><ellipse cx="79.4" cy="245.4" rx="10.0" ry="9.5" fill="#527A45" opacity="0.95"/><ellipse cx="85.9" cy="246.5" rx="11.0" ry="10.4" fill="#6E9B54" opacity="0.95"/><ellipse cx="91.0" cy="246.9" rx="9.0" ry="8.5" fill="#527A45" opacity="0.95"/><polygon points="336.6,356.5 353.8,365.1 353.8,352.2 336.6,343.6" fill="#DFD2BB"/><polygon points="370.9,356.5 353.8,365.1 353.8,352.2 370.9,343.6" fill="#D8CAB2"/><polygon points="353.8,335.1 370.9,343.6 353.8,352.2 336.6,343.6" fill="#F0E6D4"/><polygon points="342.6,343.6 353.8,349.2 353.8,341.7 342.6,336.1" fill="#CE9573"/><polygon points="364.9,343.6 353.8,349.2 353.8,341.7 364.9,336.1" fill="#B07C5D"/><polygon points="353.8,330.5 364.9,336.1 353.8,341.7 342.6,336.1" fill="#D6A78B"/><ellipse cx="345.6" cy="325.9" rx="11.6" ry="10.5" fill="#6E9B54"/><ellipse cx="361.4" cy="324.7" rx="12.1" ry="11.0" fill="#608849"/><ellipse cx="354.3" cy="329.4" rx="10.4" ry="9.5" fill="#6E9B54"/><ellipse cx="352.4" cy="322.1" rx="9.8" ry="8.9" fill="#608849"/><ellipse cx="353.8" cy="321.4" rx="9.5" ry="8.9" fill="#79A361"/><polygon points="180.9,278.1 190.4,282.8 190.4,271.0 180.9,266.2" fill="#D8C2A9"/><polygon points="199.8,278.1 190.4,282.8 190.4,271.0 199.8,266.2" fill="#BAA68E"/><polygon points="190.4,261.5 199.8,266.2 190.4,271.0 180.9,266.2" fill="#DFCDB8"/><ellipse cx="183.3" cy="257.5" rx="9.9" ry="9.0" fill="#6E9B54"/><ellipse cx="196.9" cy="256.5" rx="10.4" ry="9.5" fill="#608849"/><ellipse cx="190.8" cy="260.5" rx="8.9" ry="8.1" fill="#6E9B54"/><ellipse cx="190.4" cy="253.7" rx="8.1" ry="7.7" fill="#79A361"/></svg>
+          <div class="labels" id="labels"></div>
+          <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="card talk" id="talk" role="group" aria-label="캐릭터 대화">
+        <div class="talk-top">
+          <button class="talk-state" id="talkPlay" aria-pressed="true"><i></i><span id="talkStateTxt">대화 중</span></button>
+          <span class="talk-set" id="talkSet"></span>
+          <button class="talk-next" id="talkNext" aria-label="다음 대사">다음 ›</button>
+        </div>
+        <button class="talk-line" id="talkLine">
+          <b class="talk-who"><i id="talkDot"></i><span id="talkWho"></span></b><span class="talk-txt" id="talkTxt"></span>
+        </button>
+      </div>
+      <p class="hint">방을 누르면 상태 카드가, 말풍선을 누르면 다음 대사가 나와요</p>
+
+      <div class="card glance">
+        <div class="glance-hd">한눈에</div>
+        <button class="glance-row" data-room="hq"><i style="background:#FFC2D6"></i><span>28일(토) 12:00, 수원에서 연극 연습</span><b>›</b></button>
+        <button class="glance-row" data-room="point"><i style="background:#F4D79A"></i><span>네이버 메일 다시 연결하기</span><b>›</b></button>
+        <button class="glance-row" data-room="lounge"><i style="background:#E4D9BE"></i><span>주말 후보 두 곳 보기</span><b>›</b></button>
+      </div>
+    </section>
+
+    <!-- 회의실 -->
+    <section class="view" id="view-meeting">
+      <div class="stack" id="meetingList"></div>
+    </section>
+
+    <!-- 작업실 -->
+    <section class="view" id="view-studio">
+      <div class="stack" id="studioList"></div>
+    </section>
+
+    <!-- 현황 -->
+    <section class="view" id="view-status">
+      <div class="stack" id="statusList"></div>
+    </section>
+
+    <!-- 메모 -->
+    <section class="view" id="view-memo">
+      <div class="card memo-card">
+        <textarea id="memoInput" placeholder="생각나는 대로 적어 두세요. 이 폰에만 저장돼요."></textarea>
+        <div class="memo-foot">
+          <span id="memoState">아직 비어 있어요</span>
+          <span id="memoCount">0자</span>
+        </div>
+      </div>
+      <div class="memo-actions">
+        <button class="btn dark" id="memoSave">저장</button>
+        <button class="btn" id="memoClear">비우기</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grab"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<nav class="tabbar" aria-label="빠른 이동">
+  <button class="tb on" data-view="office">
+    <svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg>
+    홈
+  </button>
+  <button class="tb" data-view="memo">
+    <svg viewBox="0 0 24 24"><path d="M5 4.5h11l3.5 3.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+    메모
+  </button>
+  <button class="tb" data-view="status">
+    <svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V6M16 19v-5M22 19H2"/></svg>
+    현황
+  </button>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =====================================================================
+     DATA — 방 내용은 여기만 고치면 됩니다.
+     at: [x, y] 방 좌표(0~12), lift: 라벨을 캐릭터 머리 위로 올릴 픽셀
+     ===================================================================== */
+  var DATA = {
+    hq: {
+      name: "지휘실", who: "망고", color: "#FFC2D6", at: [5.95, 1.0], lift: 66, lp: [71, 26.4],
+      tag: "망고의 브리핑",
+      title: "11월 30일 (월) 브리핑",
+      rows: [
+        ["오늘 날씨", "천안·안성 2~16℃ · 맑음"],
+        ["미세먼지", "좋음 (초미세 10㎍/㎥)"],
+        ["09:30", "천안·아산 채용 공고 점검"],
+        ["내일", "10:00 방통대 편입 원서접수 시작"]
+      ],
+      note: "이번 주는 화요일 원서접수, 주말 연습이 있어요. 순서대로 하나씩 챙겨 드릴게요."
+    },
+    meeting: {
+      name: "회의실", who: "회의실", color: "#DCE7EA", at: [1.85, 2.45], lift: 92, lp: [40.9, 13.4],
+      tag: "유리 회의실",
+      title: "지금은 텅 비어 있어요",
+      rows: [["예약", "잡힌 회의가 없어요"]],
+      note: "다음 버전에서 이 자리에 회의 예약과 회의록을 붙일게요."
+    },
+    flower: {
+      name: "플라워", who: "채용", color: "#F3E7DC", at: [2.05, 5.95], lift: 60, lp: [30.7, 33.9],
+      tag: "채용·구직",
+      title: "월요일 아침 공고 점검",
+      rows: [
+        ["알림", "월·목 09:30 새 공고 확인"],
+        ["지역", "천안·아산권 직업상담"],
+        ["상태", "오늘 09:30 점검 예정"]
+      ],
+      note: "새 공고가 눈에 들어오면 조건 비교해서 바로 정리해 드릴게요."
+    },
+    studio: {
+      name: "Studio.W.", who: "연극", color: "#EDE7E0", at: [4.5, 5.15], lift: 56, lp: [44.9, 41],
+      tag: "연극 「보도지침」",
+      title: "원달 대사 완전판 완성",
+      rows: [
+        ["대본", "전체 PDF 71쪽 기준"],
+        ["원달 대사", "57개 (말하는 56 + 무언 1)"],
+        ["녹음용 대본", "정리 완료"],
+        ["공연", "2027년 3월 21~22일"]
+      ],
+      check: true,
+      note: "휴대폰에 넣고 걸으면서 들을 수 있게 녹음용으로도 정리해 뒀어요."
+    },
+    point: {
+      name: "포인트", who: "정리", color: "#F7E8C6", at: [7.05, 4.35], lift: 56, lp: [53.2, 47.6],
+      tag: "정리·수익화",
+      title: "오늘 챙길 세 가지",
+      rows: [
+        ["메일", "네이버 메일 다시 연결 필요"],
+        ["부업", "크몽 상세 이미지 5종·문구 완성"],
+        ["부업", "가격·PDF 결정만 남음"],
+        ["체험단", "링블 추천 8선 대기"]
+      ],
+      note: "가격만 정해지면 등록 문구까지 바로 맞춰 둘게요."
+    },
+    lounge: {
+      name: "라운지", who: "주말", color: "#EFE6D2", at: [9.25, 5.6], lift: 74, lp: [69.8, 56.4],
+      tag: "주말 아이디어",
+      title: "이번 주말, 가까운 곳",
+      rows: [
+        ["토요일", "수원 연습 (4시간)"],
+        ["주말 날씨", "12/5~6 비 소식"],
+        ["후보", "실내 위주로 다시 골라 둘게요"]
+      ],
+      note: "비가 와서 실내 쪽으로 추려 볼게요. 마음에 드는 곳이 있으면 알려 주세요."
+    }
+  };
+
+  /* =====================================================================
+     ISO — SVG 장면과 라벨 위치를 맞추는 값 (gen_scene.py와 같아야 합니다)
+     ===================================================================== */
+  var ISO = { U: 21.5, OX: 300, OY: 148, vx: 30, vy: 36, vw: 540, vh: 392 };
+
+  function pct(x, y, lift) {
+    var sx = ISO.OX + (x - y) * ISO.U;
+    var sy = ISO.OY + (x + y) * ISO.U * 0.5;
+    return {
+      left: ((sx - ISO.vx) / ISO.vw) * 100,
+      top: ((sy - lift - ISO.vy) / ISO.vh) * 100
+    };
+  }
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* ---------------- storage helpers ---------------- */
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+    },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------------- labels ---------------- */
+  var labelsEl = $("#labels");
+  function buildLabels() {
+    var html = "";
+    Object.keys(DATA).forEach(function (key) {
+      var r = DATA[key];
+      if (!r.at) return;
+      var p = r.lp ? { left: r.lp[0], top: r.lp[1] } : pct(r.at[0], r.at[1], r.lift);
+      html += '<button class="room-label" data-room="' + key + '" style="left:' +
+        p.left.toFixed(2) + '%;top:' + p.top.toFixed(2) + '%">' +
+        '<i></i>' + escapeHtml(r.name) + '</button>';
+    });
+    labelsEl.innerHTML = html;
+  }
+
+  /* ---------------- tabs ---------------- */
+  function setView(name) {
+    $$(".tab").forEach(function (t) {
+      var on = t.getAttribute("data-view") === name;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$(".view").forEach(function (v) { v.classList.toggle("is-on", v.id === "view-" + name); });
+    var barView = (name === "office" || name === "memo" || name === "status") ? name : "office";
+    $$(".tb").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-view") === barView); });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (talkReady) {
+      if (name === "office") resumeTalk();
+      else { clearTimeout(tTimer); tTimer = null; }
+    }
+  }
+
+  $$(".tab, .tb").forEach(function (b) {
+    b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
+  });
+
+  /* ---------------- sheet ---------------- */
+  var veil = $("#veil"), sheet = $("#sheet"), sheetBody = $("#sheetBody");
+
+  function openSheet(key) {
+    var r = DATA[key];
+    if (!r) return;
+    var h = "";
+    h += '<div class="sheet-head">';
+    h += '<div class="sheet-ava" style="background:' + r.color + '">' + (r.name === "Studio.W." ? "S" : r.name.charAt(0)) + '</div>';
+    h += '<h2 id="sheetTitle">' + escapeHtml(r.name) + '</h2>';
+    h += '<button class="sheet-x" id="sheetClose" aria-label="닫기">✕</button>';
+    h += '</div>';
+    h += '<div class="sheet-tag">' + escapeHtml(r.tag || "") + '</div>';
+    h += '<div class="sheet-lead">' + escapeHtml(r.title || "") + '</div>';
+    if (r.rows && r.rows.length) {
+      r.rows.forEach(function (row) {
+        h += '<dl class="kv"><dt>' + escapeHtml(row[0]) + '</dt><dd>' + escapeHtml(row[1]) + '</dd></dl>';
+      });
+    }
+    if (r.check) {
+      h += '<ul class="check" id="checkList"></ul>';
+      h += '<div class="add"><input id="checkInput" placeholder="정리할 항목 추가 (예: 1막 첫 장면)" maxlength="40">' +
+           '<button class="btn dark" id="checkAdd">추가</button></div>';
+    }
+    if (r.note) h += '<div class="sheet-note">' + escapeHtml(r.note) + '</div>';
+    sheetBody.innerHTML = h;
+    sheetBody.scrollTop = 0;
+    if (r.check) initCheck();
+    veil.classList.add("on");
+    sheet.classList.add("on");
+    document.body.style.overflow = "hidden";
+    var c = $("#sheetClose");
+    if (c) c.addEventListener("click", closeSheet);
+  }
+
+  function closeSheet() {
+    veil.classList.remove("on");
+    sheet.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+
+  veil.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  labelsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".room-label");
+    if (b) openSheet(b.getAttribute("data-room"));
+  });
+
+  /* ---------------- Studio.W. checklist ---------------- */
+  var CHECK_KEY = "mango.checklist.v1";
+  function readCheck() {
+    try { var a = JSON.parse(store.get(CHECK_KEY, "[]")); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function writeCheck(a) { store.set(CHECK_KEY, JSON.stringify(a)); }
+
+  function initCheck() {
+    var list = $("#checkList");
+    var items = readCheck();
+    function render() {
+      if (!items.length) {
+        list.innerHTML = '<li style="border:0;color:#A9A6AE;font-size:13px;padding:6px 0">아직 비어 있어요. 대사 정리 항목을 하나씩 적어 보세요.</li>';
+        return;
+      }
+      list.innerHTML = items.map(function (it, i) {
+        return '<li class="' + (it.done ? "done" : "") + '" data-i="' + i + '">' +
+          '<span class="box"></span><span>' + escapeHtml(it.text) + '</span></li>';
+      }).join("");
+    }
+    list.addEventListener("click", function (e) {
+      var li = e.target.closest("li[data-i]");
+      if (!li) return;
+      var i = +li.getAttribute("data-i");
+      items[i].done = !items[i].done;
+      writeCheck(items);
+      render();
+    });
+    var input = $("#checkInput");
+    function add() {
+      var v = input.value.trim();
+      if (!v) return;
+      items.push({ text: v, done: false });
+      writeCheck(items);
+      input.value = "";
+      render();
+      list.lastElementChild && list.lastElementChild.scrollIntoView({ block: "nearest" });
+    }
+    $("#checkAdd").addEventListener("click", add);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    render();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------------- motion ---------------- */
+  var motionChip = $("#motionChip");
+  function applyMotion(on) {
+    document.body.classList.toggle("no-motion", !on);
+    motionChip.classList.toggle("off", !on);
+    motionChip.textContent = on ? "모션 ON" : "모션 OFF";
+    motionChip.setAttribute("aria-pressed", on ? "true" : "false");
+    if (talkReady) setTalkPaused(!on);
+  }
+  var motionOn = store.get("mango.motion", "1") !== "0";
+  applyMotion(motionOn);
+  motionChip.addEventListener("click", function () {
+    motionOn = !motionOn;
+    store.set("mango.motion", motionOn ? "1" : "0");
+    applyMotion(motionOn);
+  });
+
+  /* ---------------- memo ---------------- */
+  var MEMO_KEY = "mango.memo.v1";
+  var memoInput = $("#memoInput"), memoState = $("#memoState"), memoCount = $("#memoCount");
+
+  function memoMeta(n) {
+    memoCount.textContent = n + "자";
+    memoState.textContent = n ? "이 폰에 저장돼요" : "아직 비어 있어요";
+  }
+  function saveMemo(quiet) {
+    var ok = store.set(MEMO_KEY, memoInput.value);
+    if (quiet) return ok;
+    memoState.textContent = ok ? "저장했어요" : "저장 공간을 쓸 수 없어요";
+    if (ok) setTimeout(function () { memoMeta(memoInput.value.length); }, 1400);
+    return ok;
+  }
+  var saveTimer = null;
+  function queueSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveMemo(true); }, 500);
+  }
+  memoInput.value = store.get(MEMO_KEY, "");
+  memoMeta(memoInput.value.length);
+  memoInput.addEventListener("input", function () {
+    memoMeta(memoInput.value.length);
+    queueSave();
+  });
+  memoInput.addEventListener("blur", function () { saveMemo(true); });
+  window.addEventListener("pagehide", function () { saveMemo(true); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") saveMemo(true);
+  });
+  $("#memoSave").addEventListener("click", function () { saveMemo(false); });
+  $("#memoClear").addEventListener("click", function () {
+    if (!memoInput.value) return;
+    if (window.confirm("메모를 지울까요?")) {
+      memoInput.value = "";
+      store.del(MEMO_KEY);
+      memoMeta(0);
+    }
+  });
+
+  /* ---------------- 회의실 / 작업실 / 현황 lists ---------------- */
+  function card(roomKey, title, sub, goText) {
+    var r = DATA[roomKey];
+    if (!r) return "";
+    return '<button class="row-card card" data-room="' + roomKey + '">' +
+      '<div class="ava" style="background:' + r.color + '">' + (r.name === "Studio.W." ? "S" : escapeHtml(r.name.charAt(0))) + '</div>' +
+      '<div class="txt"><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(sub) + '</p></div>' +
+      '<div class="go">' + (goText || "보기") + '</div></button>';
+  }
+
+  function summaryLine(key) {
+    var r = DATA[key] || {};
+    if (r.rows && r.rows.length) return r.rows[0][0] + " · " + r.rows[0][1];
+    return r.title || "";
+  }
+
+  function renderLists() {
+    $("#meetingList").innerHTML =
+      '<div class="sec-title">회의실</div>' +
+      card("meeting", "지금은 비어 있어요", "예약된 회의가 없어요") +
+      '<div class="sec-title">이 자리에 붙을 것</div>' +
+      '<div class="card row-card"><div class="ava" style="background:#EFF1F3">·</div>' +
+      '<div class="txt"><h3>회의 예약 · 회의록</h3><p>다음 버전에서 채울 자리예요.</p></div></div>';
+
+    $("#studioList").innerHTML =
+      '<div class="sec-title">작업실</div>' +
+      card("studio", "「보도지침」 원달 역", summaryLine("studio"), "열기") +
+      '<div class="sec-title">다른 작업</div>' +
+      '<div class="card row-card"><div class="ava" style="background:#F4EFF1">✎</div>' +
+      '<div class="txt"><h3>대본 메모</h3><p>대사 정리 항목은 Studio.W. 방에서 적을 수 있어요.</p></div></div>';
+
+    var h = '<div class="sec-title">오늘의 상태</div>' +
+      '<div class="card row-card"><div class="ava" style="background:#EAF7EF">●</div>' +
+      '<div class="txt"><h3>파트 5곳 가동 중</h3><p>지휘실 · 플라워 · Studio.W. · 포인트 · 라운지</p></div></div>';
+    ["hq", "flower", "point", "lounge"].forEach(function (k) {
+      var r = DATA[k];
+      if (!r) return;
+      h += card(k, r.name + " · " + (r.title || ""), summaryLine(k), "열기");
+    });
+    $("#statusList").innerHTML = h;
+  }
+
+  function renderAll() {
+    if (typeof buildLabels === "function") buildLabels();
+    renderLists();
+  }
+
+  /* 목록 카드도 다시 그릴 수 있게 문서 위임으로 처리 */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-room]");
+    if (!el || el.classList.contains("room-label")) return;
+    openSheet(el.getAttribute("data-room"));
+  });
+
+  buildLabels();
+  renderLists();
+
+  /* =====================================================================
+     TALK — 캐릭터끼리 주고받는 대화
+     세트나 대사를 고치려면 아래 TALK 배열만 수정하면 됩니다.
+     형식: { name: "세트 이름", lines: [["말하는 방", "대사"], ...] }
+     말하는 방: hq(망고) · flower · studio · point · lounge
+     ===================================================================== */
+  var SPEAK = { hq: "망고", flower: "플라워", studio: "Studio.W.", point: "포인트", lounge: "라운지" };
+  var TALK = [
+    { name: "연극 준비", lines: [
+      ["studio", "보도지침 원달 대본, 내일 나온대!"],
+      ["hq", "오면 원달 대사만 먼저 뽑아둘게요"],
+      ["studio", "상대 대사 큐까지 같이 묶어줄 수 있어?"],
+      ["hq", "녹음 파일로도 만들어 둘게요."],
+      ["lounge", "토요일 12시 수원! 10시 반엔 나가야 해~"],
+      ["studio", "하아, 이제 진짜 시작이다. 화이팅."]
+    ]},
+    { name: "주말 계획", lines: [
+      ["lounge", "토요일 밤 공세리성당 점등식 어때?"],
+      ["hq", "연습 끝나고 저녁에 딱이에요."],
+      ["flower", "채용공고는 월요일까지 내가 지킬게!"],
+      ["point", "네이버 메일도 다시 연결해야 하는데…"],
+      ["hq", "연결만 되면 정리는 제가 맡을게요."],
+      ["lounge", "그럼 일 끝나고 성당에서 보자~"]
+    ]},
+    { name: "저녁 수다", lines: [
+      ["hq", "호냥님 참치치즈 계란말이, 세 번이나 맛있었대"],
+      ["lounge", "소금 빼먹어도 치즈가 다 했다며ㅋㅋ"],
+      ["flower", "그 정도면 성공한 요리죠!"],
+      ["studio", "부럽다… 난 대본이나 봐야지."],
+      ["point", "다음엔 기름만 조금! 그건 내가 메모할게."],
+      ["hq", "메모는 지휘실 책상에 붙여둘게요."]
+    ]},
+    { name: "커리어", lines: [
+      ["flower", "방통대 봄학기 원서, 언제 열더라?"],
+      ["hq", "일정 나오면 바로 알려드릴게요."],
+      ["flower", "천안·아산 공고는 월·목에 볼게!"],
+      ["point", "왓챠랑 스크리브드 정리, 내가 해둘게."],
+      ["lounge", "공부도 연극도 결국 꾸준함이더라."],
+      ["hq", "호냥님은 둘 다 해내는 사람이에요."]
+    ]},
+    { name: "온천 여행", lines: [
+      ["lounge", "1월에 사계 노천탕 한 번 더 갈까?"],
+      ["hq", "좋아요. 눈 오는 날로 골라볼게요."],
+      ["flower", "눈 오는 노천탕… 그건 반칙이죠."],
+      ["studio", "그날은 대본 잊고 쉬는 걸로."],
+      ["point", "알림은 제가 조용히 꺼둘게요."],
+      ["lounge", "좋아, 그날만큼은 다 같이 쉬자."]
+    ]},
+    { name: "공연 이야기", lines: [
+      ["lounge", "해밀턴 VIP가 22만 원이라며ㅋㅋ"],
+      ["hq", "B석은 7만 원이에요. 그쪽이 낫지 않아요?"],
+      ["studio", "무대 보는 사람으로선 욕심나는데…"],
+      ["lounge", "호냥님 지갑은 안전하신가~"],
+      ["hq", "저는 조용히 지켜보는 쪽으로요."]
+    ]}
+  ];
+
+  var TALK_MS = 2900, TALK_GAP_MS = 4600;
+
+  var sceneEl = $("#scene"), bubblesEl = $("#bubbles");
+  var talkEl = $("#talk"), talkSetEl = $("#talkSet"), talkWhoEl = $("#talkWho"),
+      talkTxtEl = $("#talkTxt"), talkDotEl = $("#talkDot"),
+      talkStateTxt = $("#talkStateTxt"), talkPlayBtn = $("#talkPlay");
+
+  var talkReady = false, talkPaused = false, tSet = 0, tLine = 0, tTimer = null, tStarted = false;
+  var liveBubbles = [];
+
+  function anchorOf(key) {
+    var r = DATA[key];
+    if (!r || !r.lp) return null;
+    var W = sceneEl.clientWidth, H = sceneEl.clientHeight;
+    return { x: r.lp[0] / 100 * W, y: r.lp[1] / 100 * H - 23, w: W, h: H };
+  }
+
+  /* 말풍선에 4분의 1 넘게 가려지는 방 라벨은 잠깐 흐리게 */
+  function syncLabelDim() {
+    var sr = sceneEl.getBoundingClientRect();
+    var boxes = liveBubbles.map(function (b) { return b._box; }).filter(Boolean);
+    $$(".room-label", labelsEl).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var x0 = r.left - sr.left, x1 = r.right - sr.left, y0 = r.top - sr.top, y1 = r.bottom - sr.top;
+      var area = Math.max(1, (x1 - x0) * (y1 - y0));
+      var covered = boxes.some(function (b) {
+        var ox = Math.min(x1, b.x1) - Math.max(x0, b.x0);
+        var oy = Math.min(y1, b.y1) - Math.max(y0, b.y0);
+        return ox > 0 && oy > 0 && (ox * oy) / area > 0.25;
+      });
+      el.classList.toggle("dim", covered);
+    });
+  }
+
+  /* 말풍선을 캐릭터 라벨 위에 놓고, 장면 밖으로 나가지 않게 안쪽으로 밀어 넣습니다 */
+  function placeBubble(el, key) {
+    var a = anchorOf(key);
+    if (!a || !a.w) return;
+    el.style.left = a.x + "px";
+    el.style.bottom = (a.h - a.y) + "px";
+    var bw = el.offsetWidth, bh = el.offsetHeight, pad = 6;
+    var cx = a.x, bottom = a.y, top = bottom - bh;
+    if (cx - bw / 2 < pad) cx = pad + bw / 2;
+    if (cx + bw / 2 > a.w - pad) cx = a.w - pad - bw / 2;
+    if (top < pad) { top = pad; bottom = top + bh; }
+    el.style.left = cx.toFixed(1) + "px";
+    el.style.bottom = (a.h - bottom).toFixed(1) + "px";
+    var tail = Math.max(-bw / 2 + 11, Math.min(bw / 2 - 11, a.x - cx));
+    el.style.setProperty("--tail", tail.toFixed(1) + "px");
+    el._key = key;
+    el._box = { x0: cx - bw / 2, x1: cx + bw / 2, y0: top, y1: bottom };
+  }
+
+  function overlaps(a, b) {
+    if (!a || !b) return false;
+    return a.x0 < b.x1 + 3 && b.x0 < a.x1 + 3 && a.y0 < b.y1 + 3 && b.y0 < a.y1 + 3;
+  }
+
+  function pushBubble(key, text) {
+    liveBubbles.forEach(function (b) { b.classList.remove("on"); b.classList.add("ghost"); });
+    while (liveBubbles.length > 1) liveBubbles.shift().remove();
+    var el = document.createElement("div");
+    el.className = "bubble";
+    el.textContent = text;
+    bubblesEl.appendChild(el);
+    placeBubble(el, key);
+    void el.offsetWidth;
+    el.classList.add("on");
+    liveBubbles.push(el);
+    if (liveBubbles.length > 1 && overlaps(liveBubbles[0]._box, el._box)) {
+      liveBubbles.shift().remove();
+    }
+    syncLabelDim();
+  }
+
+  function step() {
+    clearTimeout(tTimer);
+    tTimer = null;
+    var set = TALK[tSet % TALK.length];
+    if (tLine >= set.lines.length) {
+      tSet = (tSet + 1) % TALK.length;
+      tLine = 0;
+      set = TALK[tSet % TALK.length];
+    }
+    var line = set.lines[tLine], key = line[0];
+    talkSetEl.textContent = set.name + " · " + (tLine + 1) + "/" + set.lines.length;
+    talkWhoEl.textContent = SPEAK[key] || DATA[key].name;
+    talkTxtEl.textContent = line[1];
+    talkDotEl.style.background = DATA[key].color;
+    pushBubble(key, line[1]);
+    tLine++;
+    if (!talkPaused) tTimer = setTimeout(step, tLine >= set.lines.length ? TALK_GAP_MS : TALK_MS);
+  }
+
+  function nextLine() { step(); }
+
+  /* 오피스 화면으로 돌아오면 말풍선을 다시 배치하고 대화를 이어감 */
+  function resumeTalk() {
+    liveBubbles.forEach(function (b) { if (b._key) placeBubble(b, b._key); });
+    syncLabelDim();
+    if (talkPaused || !tStarted) return;
+    clearTimeout(tTimer);
+    tTimer = setTimeout(step, TALK_MS);
+  }
+
+  function setTalkPaused(p) {
+    var wasPaused = talkPaused;
+    talkPaused = p;
+    talkEl.classList.toggle("is-paused", p);
+    talkPlayBtn.setAttribute("aria-pressed", p ? "false" : "true");
+    talkStateTxt.textContent = p ? "멈춤" : "대화 중";
+    clearTimeout(tTimer);
+    tTimer = null;
+    if (!tStarted) { tStarted = true; step(); return; }
+    if (p) return;
+    if (wasPaused) tTimer = setTimeout(step, TALK_MS);
+  }
+
+  talkEl.addEventListener("click", function (e) {
+    if (e.target.closest(".talk-top")) return;
+    nextLine();
+  });
+  bubblesEl.addEventListener("click", nextLine);
+  $("#talkNext").addEventListener("click", function (e) { e.stopPropagation(); nextLine(); });
+  talkPlayBtn.addEventListener("click", function (e) { e.stopPropagation(); setTalkPaused(!talkPaused); });
+
+  var talkResize = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(talkResize);
+    talkResize = setTimeout(function () {
+      liveBubbles.forEach(function (b) { if (b._key) placeBubble(b, b._key); });
+      syncLabelDim();
+    }, 160);
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { clearTimeout(tTimer); tTimer = null; }
+    else if (!talkPaused && tStarted) { clearTimeout(tTimer); tTimer = setTimeout(step, TALK_MS); }
+  });
+
+  talkReady = true;
+  setTalkPaused(!motionOn);
+
+  /* =====================================================================
+     data.json — 열 때마다 최신 내용을 받아 화면을 갱박니다.
+     실패(오프라인·로컬 파일)하면 위에 내장된 DATA를 그대로 씁니다.
+     ===================================================================== */
+  var updatedEl = $("#updated");
+  var lastLoad = 0;
+
+  function setStamp(text) {
+    if (updatedEl) updatedEl.innerHTML = '업데이트: <b>' + escapeHtml(text) + '</b>';
+  }
+
+  function applyData(json) {
+    if (!json) return false;
+    var rooms = json.rooms || json;
+    Object.keys(rooms).forEach(function (k) {
+      if (!rooms[k] || typeof rooms[k] !== "object") return;
+      if (!DATA[k]) DATA[k] = {};
+      Object.keys(rooms[k]).forEach(function (f) { DATA[k][f] = rooms[k][f]; });
+    });
+    if (json.today) {
+      var sub = $(".ttl p");
+      if (sub) sub.textContent = "호냥님의 하루를 챙기는 중 · " + json.today + "";
+    }
+    renderAll();
+    return true;
+  }
+
+  function loadData() {
+    if (location.protocol.indexOf("http") !== 0) { setStamp("내장본"); return; }
+    lastLoad = Date.now();
+    fetch("./data.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        if (!applyData(json)) throw new Error("빈 데이터");
+        document.body.classList.add("data-live");
+        setStamp(json.updated || "방금");
+      })
+      .catch(function () {
+        document.body.classList.remove("data-live");
+        setStamp("내장본 (오프라인)");
+      });
+  }
+  loadData();
+
+  /* 앱을 다시 열었을 때도 새 내용을 받아 옵니다(1분에 한 번까지). */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && Date.now() - lastLoad > 60000) loadData();
+  });
+
+  /* ---------------- service worker (설치형 조건용, 실패해도 앱은 동작) ---------------- */
+  /* sw:start */
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", function () {
+      try {
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+  /* sw:end */
+})();
+</script>
+</body>
+</html>
