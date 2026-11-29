@@ -2,6 +2,32 @@
 
 호냥님의 하루를 챙기는 망고의 작은 사무실. 폰 홈 화면에 아이콘처럼 추가해서 쓰는 웹앱(PWA)입니다.
 
+- 웹 주소: **https://chahyang19-lab.github.io/mango-office/** (GitHub Pages)
+- 내용은 `data.json` 하나만 고쳐서 푸시하면 됩니다(아래 '내용 갱신' 참고).
+
+## 내용 갱신 — `data.json`만 고치면 됩니다
+
+배포된 사이트는 페이지를 열 때마다 `./data.json`을 새로 받아 화면을 다시 그립니다. 그래서 **`data.json`만 수정해서 push하면 앱을 다시 열었을 때 바로 반영**됩니다(서비스워커도 `index.html`·`data.json`은 네트워크 우선).
+
+```bash
+cd projects/mango-office
+git pull --rebase
+# data.json 수정 — updated 시각과 방별 내용만 바꾸면 됨
+python3 - <<'PY'
+# JSON 문법 검사
+import json; json.load(open('data.json', encoding='utf-8')); print('ok')
+PY
+git commit -am "data: 12월 1일 업데이트"
+git push
+```
+
+- `updated`: 화면 위에 작게 보이는 "업데이트: …" 값입니다.
+- `today`: 헤더 부제(예: `12월 1일 (화)`).
+- `rooms.<방키>`: `hq`(지휘실) · `flower`(채용) · `studio`(연극) · `point`(정리·수익화) · `lounge`(주말) · `meeting`(회의실).
+  방마다 `tag` · `title` · `rows`(=`[["항목","내용"], …]`) · `note` 를 넣습니다.
+- **공개 저장소입니다.** 전화번호·주소·이메일·실명·민감한 회사 사정은 넣지 마세요.
+- `index.html` 안에도 같은 내용의 기본 DATA가 들어 있습니다(fetch 실패 시 쓰는 값). 오래 두면 갱신해 주세요.
+
 ## 여는 방법
 
 같은 폴더에 두 가지 버전이 있어요.
