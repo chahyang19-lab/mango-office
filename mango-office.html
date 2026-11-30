@@ -307,7 +307,7 @@
 
       <div class="chips">
         <button class="chip dark" id="motionChip" aria-pressed="true">모션 ON</button>
-        <span class="chip">가동 4파트</span>
+        <span class="chip">가동 5파트</span>
         <span class="chip">Lv.3 호냥</span>
       </div>
 
@@ -331,11 +331,11 @@
       </div>
       <p class="hint">방을 누르면 상태 카드가, 말풍선을 누르면 다음 대사가 나와요</p>
 
-      <div class="card glance">
+      <div class="card glance" id="glanceBox">
         <div class="glance-hd">한눈에</div>
-        <button class="glance-row" data-room="hq"><i style="background:#FFC2D6"></i><span>28일(토) 12:00, 수원에서 연극 연습</span><b>›</b></button>
-        <button class="glance-row" data-room="point"><i style="background:#F4D79A"></i><span>네이버 메일 다시 연결하기</span><b>›</b></button>
-        <button class="glance-row" data-room="lounge"><i style="background:#E4D9BE"></i><span>주말 후보 두 곳 보기</span><b>›</b></button>
+        <button class="glance-row" data-room="hq"><i style="background:#FFC2D6"></i><span>오늘 브리핑 보기</span><b>›</b></button>
+        <button class="glance-row" data-room="point"><i style="background:#F4D79A"></i><span>정리할 것 보기</span><b>›</b></button>
+        <button class="glance-row" data-room="lounge"><i style="background:#E4D9BE"></i><span>주말 후보 보기</span><b>›</b></button>
       </div>
     </section>
 
@@ -705,7 +705,23 @@
     return r.title || "";
   }
 
+  /* '한눈에' 카드 — 각 방의 첫 줄을 그대로 보여 줍니다. */
+  function renderGlance() {
+    var box = $("#glanceBox");
+    if (!box) return;
+    var keys = ["hq", "point", "lounge"];
+    var h = '<div class="glance-hd">한눈에</div>';
+    keys.forEach(function (k) {
+      var r = DATA[k];
+      if (!r) return;
+      h += '<button class="glance-row" data-room="' + k + '"><i style="background:' + r.color + '"></i><span>' +
+        escapeHtml(summaryLine(k)) + '</span><b>›</b></button>';
+    });
+    box.innerHTML = h;
+  }
+
   function renderLists() {
+    renderGlance();
     $("#meetingList").innerHTML =
       '<div class="sec-title">회의실</div>' +
       card("meeting", "지금은 비어 있어요", "예약된 회의가 없어요") +
